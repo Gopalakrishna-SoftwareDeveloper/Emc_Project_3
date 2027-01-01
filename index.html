@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - My Tasks</title>
+
+    <link href="./output.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-950 min-h-screen text-white">
+
+    <main class="max-w-5xl mx-auto px-5 py-10">
+
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-10">
+
+            <div>
+                <p class="text-teal-400 text-sm font-semibold tracking-widest">
+                    PERSONAL WORKSPACE
+                </p>
+
+                <h1 class="text-3xl md:text-4xl font-bold mt-2">
+                    Task<span class="text-teal-400">Flow.</span>
+                </h1>
+
+                <p class="text-slate-400 mt-2">
+                    Organize your day, one task at a time.
+                </p>
+            </div>
+
+            <div class="hidden sm:block text-right">
+                <p class="text-slate-400 text-sm">MY WORKSPACE</p>
+                <p class="font-semibold text-teal-400">Stay Productive</p>
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                <p class="text-slate-400 text-sm">Total Tasks</p>
+                <h2 id="totalCount" class="text-3xl font-bold mt-2">
+                    0
+                </h2>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                <p class="text-slate-400 text-sm">Completed</p>
+                <h2 id="completedCount" class="text-3xl font-bold text-teal-400 mt-2">
+                    0
+                </h2>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl col-span-2 md:col-span-1">
+                <p class="text-slate-400 text-sm">Pending</p>
+                <h2 id="pendingCount" class="text-3xl font-bold text-amber-400 mt-2">
+                    0
+                </h2>
+            </div>
+
+        </section>
+
+
+        <!-- Add Task Section -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-8">
+
+            <h2 class="text-xl font-semibold mb-5">
+                Create a new task
+            </h2>
+
+            <form id="taskForm" class="flex flex-col sm:flex-row gap-3">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What needs to be done?"
+                    autocomplete="off"
+                    class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white outline-none focus:border-teal-400"
+                >
+
+                <button
+                    type="submit"
+                    class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-7 py-3 rounded-xl transition">
+                    + Add Task
+                </button>
+
+            </form>
+
+            <p id="message" class="text-red-400 text-sm mt-3"></p>
+
+        </section>
+
+
+        <!-- Task List Section -->
+        <section>
+
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-5">
+
+                <h2 class="text-xl font-bold">
+                    My Tasks
+                </h2>
+
+                <!-- Filter Buttons -->
+                <div class="flex gap-2 flex-wrap">
+
+                    <button
+                        class="filter-btn bg-teal-500 text-slate-950 px-4 py-2 rounded-lg text-sm font-semibold"
+                        data-filter="all">
+                        All
+                    </button>
+
+                    <button
+                        class="filter-btn bg-slate-800 text-slate-300 px-4 py-2 rounded-lg text-sm"
+                        data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button
+                        class="filter-btn bg-slate-800 text-slate-300 px-4 py-2 rounded-lg text-sm"
+                        data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dynamic Task Container -->
+            <div id="taskList" class="space-y-3">
+
+            </div>
+
+
+            <!-- Empty Message -->
+            <div id="emptyMessage" class="hidden text-center py-12 bg-slate-900 rounded-2xl border border-slate-800">
+
+                <div class="text-4xl mb-3">✦</div>
+
+                <h3 class="text-lg font-semibold">
+                    No tasks found
+                </h3>
+
+                <p class="text-slate-400 text-sm mt-2">
+                    Add a new task and start being productive.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-500 text-sm mt-12">
+            Built with HTML, Tailwind CSS & JavaScript.
+        </footer>
+
+    </main>
+
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
